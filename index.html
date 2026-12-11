@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#252C32">
+<title>Invitación de Graduación 2026 · CETPRO Chupaca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   PALETA
+   ============================================================ */
+:root{
+  --crema:#F9F2E2;
+  --arena:#938466;
+  --carbon:#252C32;
+  --pizarra:#2E363D;
+  --oro:#C99738;
+  --oro2:#E8BD5B;
+  --oro3:#FBE28A;
+
+  --serif:'Playfair Display',Georgia,serif;
+  --cinzel:'Cinzel',Georgia,serif;
+  --script:'Great Vibes','Brush Script MT',cursive;
+  --sans:'Montserrat','Segoe UI',Arial,sans-serif;
+  --gold-grad:linear-gradient(100deg,var(--oro) 0%,var(--oro3) 25%,var(--oro2) 50%,var(--oro) 75%,var(--oro3) 100%);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--carbon);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+body{display:grid;place-items:center;position:relative}
+
+/* Fondo de la página (se ve en escritorio a los lados de la invitación) */
+.backdrop{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(40vmax 40vmax at 15% 20%,rgba(201,151,56,.28),transparent 70%),
+    radial-gradient(45vmax 45vmax at 90% 85%,rgba(232,189,91,.22),transparent 70%),
+    linear-gradient(135deg,var(--carbon),var(--pizarra));}
+.backdrop::after{content:"";position:absolute;inset:0;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(251,226,138,.05) 0 3deg,transparent 3deg 9deg);
+  animation:spin 140s linear infinite}
+
+/* ============================================================
+   ESCENARIO (formato vertical 9:16, todo se escala con cqw/cqh)
+   ============================================================ */
+.stage{
+  position:relative;z-index:1;overflow:hidden;
+  width:min(100vw,56.25vh);
+  width:min(100vw,calc(100dvh*9/16));
+  aspect-ratio:9/16;
+  container-type:size;
+  background:var(--crema);
+  box-shadow:0 0 0 1px rgba(232,189,91,.4),0 40px 120px rgba(0,0,0,.65),0 0 160px rgba(201,151,56,.28);
+  user-select:none;-webkit-user-select:none;touch-action:pan-y;
+}
+
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
+.scene.active{opacity:1;visibility:visible}
+
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+
+/* ---------- utilidades de texto dorado ---------- */
+.gold-text{background:var(--gold-grad);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 4.5s ease-in-out infinite alternate;display:inline-block}
+.gold-deep{background:linear-gradient(100deg,#8c6a22,var(--oro) 30%,var(--oro2) 50%,var(--oro) 70%,#8c6a22);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 4.5s ease-in-out infinite alternate;display:inline-block}
+
+/* ---------- animaciones de entrada (solo cuando la escena está activa) ---------- */
+.scene .rise,.scene .zoom,.scene .spread,.scene .reveal,.scene .drop,.scene .fadein{opacity:0}
+.scene.active .rise  {animation:rise   1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.scene.active .zoom  {animation:zoom   1.3s cubic-bezier(.2,.9,.25,1.15) var(--d,0s) both}
+.scene.active .spread{animation:spread 1.8s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.scene.active .reveal{animation:reveal 1.3s cubic-bezier(.6,0,.2,1) var(--d,0s) both}
+.scene.active .drop  {animation:drop   1.4s cubic-bezier(.3,1.4,.4,1) var(--d,0s) both}
+.scene.active .fadein{animation:fadein 1.6s ease var(--d,0s) both}
+
+.scene .draw{stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:butt}
+.scene.active .draw{animation:draw 2.4s cubic-bezier(.5,0,.2,1) var(--d,0s) forwards}
+
+.scene .lf{opacity:0}
+.scene.active .lf{animation:leafpop .6s ease var(--d,0s) both}
+
+.orn{display:block;width:60cqw;height:auto;transform-origin:center;opacity:0}
+.scene.active .orn{animation:ornin 1.4s cubic-bezier(.3,.8,.2,1) var(--d,0s) both}
+
+@keyframes rise{from{opacity:0;transform:translateY(4cqh);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.4) rotate(-8deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes spread{from{opacity:0;letter-spacing:.7em;filter:blur(6px)}to{opacity:1;filter:none}}
+@keyframes reveal{from{opacity:1;clip-path:inset(0 50% 0 50%)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes drop{from{opacity:0;transform:translateY(-30cqh) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes leafpop{from{opacity:0}to{opacity:1}}
+@keyframes ornin{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes shine{from{background-position:0% 0}to{background-position:100% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6cqh)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-1.4cqh)}60%{transform:translateY(0)}75%{transform:translateY(-.5cqh)}}
+@keyframes rowin{from{opacity:0;transform:translateX(-7cqw)}to{opacity:1;transform:none}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 .5cqw rgba(232,189,91,.2))}50%{filter:drop-shadow(0 0 2.4cqw rgba(251,226,138,.9))}}
+@keyframes tick{to{transform:rotate(360deg)}}
+@keyframes sweep{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(260%) skewX(-20deg)}}
+
+/* ============================================================
+   MARCO DORADO (se inyecta en cada escena)
+   ============================================================ */
+.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.frame .cn{opacity:0}
+.scene.active .frame .cn{animation:fadein 1.4s ease 1.2s both}
+
+.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stack{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:4}
+
+/* ============================================================
+   TELÓN DE TRANSICIÓN
+   ============================================================ */
+.wipe{position:absolute;left:0;right:0;top:-6cqh;bottom:-6cqh;z-index:30;pointer-events:none;
+  transform:translateY(105%);
+  background:radial-gradient(80% 50% at 50% 50%,var(--pizarra),var(--carbon));overflow:hidden}
+.wipe::before,.wipe::after{content:"";position:absolute;left:0;right:0;height:5cqh;
+  background:linear-gradient(90deg,var(--oro),var(--oro3),var(--oro2),var(--oro3),var(--oro))}
+.wipe::before{top:0}.wipe::after{bottom:0}
+.wipe i{position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(251,226,138,.28) 50%,transparent 60%);width:50%}
+.wipe.on{animation:wipe 1.35s linear both}
+.wipe.on i{animation:sweep 1.2s ease .1s both}
+@keyframes wipe{
+  0%{transform:translateY(105%);animation-timing-function:cubic-bezier(.65,0,.3,1)}
+  46%{transform:translateY(0)}
+  54%{transform:translateY(0);animation-timing-function:cubic-bezier(.65,0,.3,1)}
+  100%{transform:translateY(-105%)}
+}
+
+/* ============================================================
+   ESCENA 0 · PORTADA
+   ============================================================ */
+#s0{background:radial-gradient(120% 75% at 50% 22%,#fffaf0 0,var(--crema) 45%,#eddfbd 100%)}
+#s0 .stack{justify-content:space-evenly;padding:8cqh 8cqw 10cqh}
+.logo-wrap{position:relative;width:44cqw;aspect-ratio:1;flex:none}
+.sunburst{position:absolute;left:-110%;top:-110%;width:320%;height:320%;
+  background:repeating-conic-gradient(from 0deg,rgba(232,189,91,.30) 0 3deg,transparent 3deg 10deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 24%,transparent 56%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 24%,transparent 56%);
+  animation:spin 70s linear infinite}
+.halo{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(251,226,138,.75),rgba(232,189,91,.0) 68%);animation:pulse 3.4s ease-in-out infinite}
+.ring{position:absolute;inset:-11%;width:122%;height:122%;animation:spin 26s linear infinite}
+.ring.b{inset:-19%;width:138%;height:138%;animation-duration:44s;animation-direction:reverse}
+.logo-wrap .logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1.2cqh 1.6cqh rgba(37,44,50,.35));animation:float 5s ease-in-out infinite}
+.logo-holder{position:absolute;inset:0}
+
+.inst{font:800 5.5cqw/1.24 var(--sans);color:var(--carbon);text-transform:uppercase;letter-spacing:.015em}
+.lbl{font:600 3.9cqw/1.2 var(--sans);color:var(--carbon);letter-spacing:.02em;text-transform:uppercase}
+.prog{font:600 6cqw/1.1 var(--serif);text-transform:uppercase;letter-spacing:.01em}
+.egr-name{font:700 4.1cqw/1.25 var(--sans);color:var(--carbon);text-transform:uppercase;max-width:84cqw;text-wrap:balance}
+.blk{display:flex;flex-direction:column;align-items:center;gap:1.1cqh}
+
+/* ============================================================
+   ESCENA 1 · INVITACIÓN
+   ============================================================ */
+#s1{background:radial-gradient(110% 70% at 50% 40%,#fffaf0,var(--crema) 55%,#f1e5c6)}
+#s1 .stack{justify-content:flex-start;padding-top:19cqh;gap:1.3cqh}
+.t-inv{font:italic 500 5.4cqw/1.2 var(--serif);color:var(--carbon)}
+.t-la{font:700 6.6cqw/1 var(--cinzel);color:var(--carbon);letter-spacing:.12em}
+.t-grad{font:400 21cqw/1.05 var(--script);padding:0 4cqw 1cqw}
+.t-prog{font:700 4.1cqw/1.5 var(--sans);color:var(--carbon);text-transform:uppercase;letter-spacing:.02em;max-width:78cqw}
+.egr{position:absolute;left:9cqw;bottom:11cqh;text-align:left;z-index:5}
+.aut{position:absolute;left:5cqw;width:66cqw;bottom:24.5cqh;text-align:center;z-index:5;color:var(--carbon);text-transform:uppercase}
+.aut b{display:block;font:800 2.9cqw/1.3 var(--sans)}
+.aut span{display:block;font:500 2.75cqw/1.3 var(--sans);margin-bottom:1.1cqh}
+.aut span:last-child{margin-bottom:0}
+.egr b{display:block;font:800 6cqw/1 var(--sans);color:var(--carbon);text-transform:uppercase}
+.egr .yr{font:italic 600 9.5cqw/1.1 var(--serif)}
+.cap{position:absolute;right:-3cqw;bottom:7cqh;width:48cqw;z-index:5}
+.cap svg{width:100%;height:auto;overflow:visible;animation:float 4.2s ease-in-out infinite;filter:drop-shadow(0 2cqh 2cqh rgba(37,44,50,.35))}
+.tassel{transform-origin:30px 82px;animation:swing 2.2s ease-in-out infinite alternate}
+.star{position:absolute;width:5cqw;height:5cqw;opacity:0;z-index:5;animation:twinkle 2.6s ease-in-out infinite;animation-delay:var(--d)}
+.star svg{width:100%;height:100%}
+
+/* ============================================================
+   ESCENAS 2 y 3 · LISTA DE GRADUADOS
+   ============================================================ */
+.sl{background:radial-gradient(120% 80% at 50% 12%,#fffaf0,var(--crema) 50%,#eddfbd)}
+.lhead{position:absolute;left:0;right:0;top:7cqh;display:flex;flex-direction:column;align-items:center;gap:1.4cqh;z-index:4}
+.lhead .o1{width:44cqw}.lhead .o2{width:62cqw}.lhead .o3{width:32cqw}
+.ltitle{font:800 7cqw/1.1 var(--serif);color:var(--carbon);text-transform:uppercase;letter-spacing:.005em;white-space:nowrap}
+.lsub{font:500 4.8cqw/1.2 var(--sans);text-transform:uppercase;letter-spacing:.03em}
+.lista{position:absolute;left:8.5cqw;right:8.5cqw;top:36.5cqh;list-style:none;z-index:4}
+.lista li{position:relative;display:flex;align-items:center;gap:2.2cqw;height:8.3cqw;opacity:0;padding-right:1cqw}
+.scene.active .lista li{animation:rowin .8s cubic-bezier(.2,.7,.2,1) var(--d) both}
+.lista li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.35cqw;
+  background:linear-gradient(90deg,var(--oro),var(--oro3) 50%,var(--oro));transform:scaleX(0);transform-origin:left;border-radius:1cqw}
+.scene.active .lista li::after{animation:grow 1s ease var(--d) forwards}
+.lista b{flex:none;width:6.4cqw;font:700 3.2cqw/1 var(--sans);color:var(--arena);text-align:right}
+.lista span{font:500 2.95cqw/1.15 var(--sans);color:var(--carbon);text-transform:uppercase;letter-spacing:.005em;white-space:nowrap}
+.lista li.long span{font-size:2.72cqw}
+.lista li.me{background:linear-gradient(90deg,rgba(232,189,91,0),rgba(232,189,91,.42) 18%,rgba(251,226,138,.5) 50%,rgba(232,189,91,.42) 82%,rgba(232,189,91,0));border-radius:1cqw}
+.lista li.me span{font-weight:800}
+.lista li.me b{color:var(--oro)}
+.lista li.me::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);width:40%;animation:sweep 3.2s ease-in-out 2.4s infinite}
+.lista li.me{overflow:hidden}
+
+/* ============================================================
+   ESCENA 4 · LUGAR Y FECHA
+   ============================================================ */
+#s4{background:linear-gradient(165deg,var(--pizarra),var(--carbon) 65%)}
+.facets{position:absolute;inset:0;width:100%;height:100%}
+#s4 .stack{justify-content:space-evenly;padding:6.5cqh 8cqw 11cqh;color:var(--crema)}
+.cal{width:12cqw;height:12cqw;animation:glow 3s ease-in-out infinite}
+.d-vie{font:800 6.8cqw/1 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.d-num{font:900 27cqw/.88 var(--cinzel)}
+.d-mes{font:800 6.2cqw/1.25 var(--sans);text-transform:uppercase;letter-spacing:.01em}
+.div{width:62cqw;height:auto;display:block}
+.row{display:flex;align-items:center;justify-content:center;gap:4.5cqw}
+.row svg{flex:none}
+.row .tx{text-align:left}
+.t-hora{font:800 12cqw/1 var(--sans);letter-spacing:.01em}
+.t-horas{font:800 6.4cqw/1.1 var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.t-local{font:800 6.2cqw/1.15 var(--sans);text-transform:uppercase}
+.t-sede{font:500 5cqw/1.25 var(--sans)}
+.clock{width:13.5cqw;height:13.5cqw}
+.clock .hm{transform-origin:32px 32px;animation:tick 8s linear infinite}
+.clock .hh{transform-origin:32px 32px;animation:tick 96s linear infinite}
+.pin{width:10.5cqw;height:10.5cqw;animation:bounce 2.2s ease-in-out infinite}
+.count{display:flex;gap:2.4cqw;justify-content:center}
+.cd{min-width:15cqw;padding:1.6cqw 1cqw;border:.25cqw solid rgba(232,189,91,.65);background:rgba(201,151,56,.1);border-radius:1.6cqw;text-align:center}
+.cd b{display:block;font:700 7cqw/1 var(--cinzel);color:var(--oro3);font-variant-numeric:tabular-nums}
+.cd span{font:500 2.5cqw/1.4 var(--sans);color:rgba(249,242,226,.78);letter-spacing:.06em}
+.cd-msg{font:italic 500 4.6cqw/1.3 var(--serif);color:var(--oro3);display:none}
+.acts{display:flex;gap:3cqw;justify-content:center;position:relative;z-index:6}
+.btn{appearance:none;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:1.6cqw;
+  font:700 3.5cqw/1 var(--sans);padding:3cqw 5.6cqw;border-radius:99px;transition:transform .25s,box-shadow .25s}
+.btn.gold{color:var(--carbon);background:var(--gold-grad);background-size:220% 100%;box-shadow:0 0 0 .3cqw rgba(251,226,138,.4),0 1.2cqh 3cqh rgba(201,151,56,.35);animation:shine 3.5s ease-in-out infinite alternate}
+.btn.line{color:var(--oro3);background:transparent;box-shadow:inset 0 0 0 .3cqw var(--oro)}
+.btn:hover{transform:translateY(-.5cqh) scale(1.04)}
+.btn:focus-visible,.nbtn:focus-visible,.dot:focus-visible,.seal:focus-visible{outline:.5cqw solid var(--oro3);outline-offset:.5cqw}
+.btn svg{width:4.2cqw;height:4.2cqw;fill:currentColor}
+
+/* ============================================================
+   CONTROLES
+   ============================================================ */
+.nav{position:absolute;z-index:40;left:50%;bottom:2.2cqh;transform:translateX(-50%);display:flex;align-items:center;gap:2.4cqw;
+  padding:1.6cqw 2.6cqw;border-radius:99px;background:rgba(37,44,50,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 0 0 .25cqw rgba(232,189,91,.5);opacity:0;pointer-events:none;transition:opacity 1s ease 1.2s}
+.started .nav,.started .tools{opacity:1;pointer-events:auto}
+.nbtn{appearance:none;border:0;background:transparent;color:var(--oro2);width:6.4cqw;height:6.4cqw;display:grid;place-items:center;border-radius:50%;cursor:pointer;transition:background .2s}
+.nbtn:hover{background:rgba(232,189,91,.2)}
+.nbtn svg{width:4.4cqw;height:4.4cqw;fill:currentColor}
+.dots{display:flex;gap:1.8cqw;align-items:center}
+.dot{appearance:none;border:0;padding:0;cursor:pointer;position:relative;overflow:hidden;width:2.3cqw;height:2.3cqw;border-radius:99px;background:rgba(249,242,226,.32);transition:width .5s cubic-bezier(.3,.8,.2,1)}
+.dot::after{content:"";position:absolute;inset:-2cqw -.6cqw}
+.dot i{position:absolute;inset:0;background:var(--oro2);transform-origin:left;transform:scaleX(0);border-radius:99px}
+.dot.done i{transform:scaleX(1);opacity:.7}
+.dot.active{width:9cqw}
+.dot.active i{animation:grow var(--dur,8s) linear forwards}
+.dot.active.hold i{animation:none;transform:scaleX(1)}
+.paused .dot.active i{animation-play-state:paused}
+
+.tools{position:absolute;z-index:40;top:2.2cqh;right:3cqw;display:flex;gap:1.6cqw;opacity:0;pointer-events:none;transition:opacity 1s ease 1.2s}
+.tools .nbtn{background:rgba(37,44,50,.78);box-shadow:0 0 0 .25cqw rgba(232,189,91,.5);width:7.4cqw;height:7.4cqw}
+.i-play{display:none}.paused .i-play{display:block}.paused .i-pause{display:none}
+.i-off{display:none}.muted .i-off{display:block}.muted .i-on{display:none}
+
+.toast{position:absolute;z-index:60;left:50%;bottom:11cqh;transform:translate(-50%,3cqh);background:var(--carbon);color:var(--oro3);font:600 3.4cqw/1 var(--sans);padding:2.6cqw 5cqw;border-radius:99px;box-shadow:0 0 0 .3cqw var(--oro);opacity:0;pointer-events:none;transition:.4s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   PORTADA DE ENTRADA (sello + puertas)
+   ============================================================ */
+.intro{position:absolute;inset:0;z-index:60;display:grid;place-items:center}
+.door{position:absolute;top:0;bottom:0;width:50.2%;background:
+  radial-gradient(90% 60% at 100% 50%,rgba(201,151,56,.2),transparent 70%),
+  linear-gradient(180deg,var(--pizarra),var(--carbon));
+  transition:transform 1.8s cubic-bezier(.75,0,.15,1) .35s}
+.door.l{left:0;border-right:.5cqw solid var(--oro)}
+.door.r{right:0;border-left:.5cqw solid var(--oro)}
+.door::after{content:"";position:absolute;inset:3cqw;border:.25cqw solid rgba(232,189,91,.55)}
+.door.l::after{border-right:0}.door.r::after{border-left:0}
+.intro.open .door.l{transform:translateX(-102%)}
+.intro.open .door.r{transform:translateX(102%)}
+.intro-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:3.4cqh;transition:opacity .7s ease,transform .9s ease}
+.intro.open .intro-c{opacity:0;transform:scale(1.35)}
+.intro-t{font:400 11cqw/1.1 var(--script);text-align:center}
+.intro-h{font:500 3.6cqw/1.3 var(--sans);color:rgba(249,242,226,.75);letter-spacing:.08em;animation:pulse 2.4s ease-in-out infinite}
+.seal{appearance:none;border:0;background:none;cursor:pointer;width:38cqw;height:38cqw;position:relative;border-radius:50%;animation:glow 2.6s ease-in-out infinite;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.seal:hover{transform:scale(1.08) rotate(-4deg)}
+.seal svg{width:100%;height:100%;overflow:visible}
+.seal .rays{transform-origin:50px 50px;animation:spin 40s linear infinite}
+.intro.open .seal{transform:scale(1.8);opacity:0;transition:transform .8s ease,opacity .6s ease}
+.intro.gone{display:none}
+
+noscript{position:fixed;z-index:99;inset:0;display:grid;place-items:center;background:var(--carbon);color:var(--oro3);font:600 18px var(--sans);padding:24px;text-align:center}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
+  .sunburst,.ring{display:none}
+}
+</style>
+</head>
+
+<body>
+<noscript>Activa JavaScript para ver la invitación de graduación.</noscript>
+<div class="backdrop"></div>
+
+<!-- ===== Definiciones SVG reutilizables ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldD" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="640">
+      <stop offset="0" stop-color="#C99738"/><stop offset=".28" stop-color="#FBE28A"/>
+      <stop offset=".52" stop-color="#E8BD5B"/><stop offset=".78" stop-color="#C99738"/><stop offset="1" stop-color="#FBE28A"/>
+    </linearGradient>
+    <linearGradient id="goldB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBE28A"/><stop offset=".5" stop-color="#E8BD5B"/><stop offset="1" stop-color="#C99738"/>
+    </linearGradient>
+    <radialGradient id="sealG" cx=".35" cy=".3" r=".9">
+      <stop offset="0" stop-color="#FBE28A"/><stop offset=".45" stop-color="#E8BD5B"/><stop offset="1" stop-color="#9a6f1c"/>
+    </radialGradient>
+
+    <!-- ornamento horizontal -->
+    <g id="orn" fill="none" stroke="#C99738" stroke-linecap="round">
+      <path d="M6 12H88M152 12H234" stroke-width="1.2"/>
+      <path d="M88 12c10 0 12-8 22-8M88 12c10 0 12 8 22 8M152 12c-10 0-12-8-22-8M152 12c-10 0-12 8-22 8" stroke-width="1.2"/>
+      <path d="M96 12c5-5 9-1 6 2" stroke-width="1"/><path d="M144 12c-5-5-9-1-6 2" stroke-width="1"/>
+      <path d="M120 3l7 9-7 9-7-9z" fill="#E8BD5B" stroke="none"/>
+      <circle cx="6" cy="12" r="2" fill="#C99738" stroke="none"/><circle cx="234" cy="12" r="2" fill="#C99738" stroke="none"/>
+    </g>
+    <!-- hoja de laurel -->
+    <path id="leaf" d="M0 0C7 -5 8.5 -15 0 -25C-8.5 -15 -7 -5 0 0Z" fill="url(#goldB)"/>
+    <!-- esquina del marco -->
+    <g id="corner" fill="none" stroke-linecap="round">
+      <path d="M0 46V18Q0 0 18 0H46" stroke="#C99738" stroke-width="2"/>
+      <path d="M6 40V22Q6 6 22 6H40" stroke="#E8BD5B" stroke-width=".8"/>
+      <path d="M13 13c7-7 15-2 9 4s-13 0-9-4z" stroke="#E8BD5B" stroke-width=".9"/>
+      <circle cx="0" cy="0" r="2.2" fill="#E8BD5B" stroke="none"/>
+    </g>
+    <!-- destello de 4 puntas -->
+    <path id="spark" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#FBE28A"/>
+  </defs>
+</svg>
+
+<main class="stage" id="stage" aria-label="Invitación de graduación">
+
+  <!-- ================= 0 · PORTADA ================= -->
+  <section class="scene" id="s0" data-dur="9">
+    <div class="stack">
+      <div class="logo-wrap zoom" style="--d:.9s">
+        <div class="sunburst"></div>
+        <div class="halo"></div>
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#C99738" stroke-width=".5" stroke-dasharray="1.2 2.4"/></svg>
+        <svg class="ring b" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#E8BD5B" stroke-width=".35" stroke-dasharray="6 3 1 3"/></svg>
+        <img class="logo" src="logo.png" alt="Logo del CETPRO Chupaca">
+      </div>
+
+      <h1 class="inst spread" style="--d:1.9s">Centro de Educación<br>Técnico Productiva<br>“Chupaca”</h1>
+
+      <svg class="orn" viewBox="0 0 240 24" style="--d:2.7s" aria-hidden="true"><use href="#orn"/></svg>
+
+      <div class="blk">
+        <p class="lbl rise" style="--d:3.1s">Programa de estudios:</p>
+        <p class="prog reveal" style="--d:3.4s"><span class="gold-deep">Costuras y Acabados</span></p>
+      </div>
+
+      <svg class="orn" viewBox="0 0 240 24" style="--d:3.9s;width:42cqw" aria-hidden="true"><use href="#orn"/></svg>
+
+      <div class="blk">
+        <p class="lbl rise" style="--d:4.3s;font-weight:800">Invitación de graduación</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 1 · INVITACIÓN ================= -->
+  <section class="scene" id="s1" data-dur="9">
+    <svg class="art" viewBox="0 0 360 640" aria-hidden="true">
+      <!-- cinta oscura superior izquierda -->
+      <path class="fadein" d="M0 0H222C176 36 128 38 92 70C56 102 40 150 0 178Z" fill="#252C32" style="--d:.2s"/>
+      <g fill="none" stroke="url(#goldD)">
+        <path class="draw" pathLength="1" d="M222 0C176 36 128 38 92 70C56 102 40 150 0 178" stroke-width="5" style="--d:.2s"/>
+        <path class="draw" pathLength="1" d="M196 0C154 32 112 30 76 62C42 92 26 130 0 152" stroke-width="1.6" style="--d:.6s"/>
+        <path class="draw" pathLength="1" d="M168 0C132 24 96 22 64 50C34 76 18 108 0 126" stroke-width=".9" style="--d:.9s"/>
+      </g>
+      <!-- cinta oscura inferior derecha -->
+      <path class="fadein" d="M360 640H128C182 610 236 604 276 574C318 544 336 504 360 478Z" fill="#252C32" style="--d:.4s"/>
+      <g fill="none" stroke="url(#goldD)">
+        <path class="draw" pathLength="1" d="M128 640C182 610 236 604 276 574C318 544 336 504 360 478" stroke-width="5" style="--d:.4s"/>
+        <path class="draw" pathLength="1" d="M156 640C204 618 250 612 288 586C324 560 342 526 360 506" stroke-width="1.6" style="--d:.8s"/>
+      </g>
+      <!-- laureles -->
+      <g id="lau1"></g><g id="lau2"></g>
+    </svg>
+
+    <div class="stack">
+      <svg class="orn" viewBox="0 0 240 24" style="--d:1.2s;width:46cqw" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="t-inv rise" style="--d:1.6s">Te invitamos a celebrar</p>
+      <p class="t-la spread" style="--d:2.1s">LA</p>
+      <h2 class="t-grad drop" style="--d:2.6s"><span class="gold-deep">Graduación</span></h2>
+      <svg class="orn" viewBox="0 0 240 24" style="--d:3.6s;width:56cqw" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="t-prog reveal" style="--d:3.9s;margin-top:1.4cqh">De los programas de estudios<br>de formación técnica</p>
+      <svg class="orn" viewBox="0 0 240 24" style="--d:4.6s;width:38cqw;margin-top:1.4cqh" aria-hidden="true"><use href="#orn"/></svg>
+    </div>
+
+    <div class="aut rise" style="--d:5s">
+      <b>Director:</b>
+      <span>Mag. Aquiles Torres Perez</span>
+      <b>Docente asesora:</b>
+      <span>Lic. Ayne Luz Mucha de la Cruz</span>
+    </div>
+
+    <div class="egr rise" style="--d:5.5s"><b>Egresados</b><span class="yr gold-deep">2026</span></div>
+
+    <!-- birrete -->
+    <div class="cap drop" style="--d:4.4s">
+      <svg viewBox="0 0 220 170" aria-hidden="true">
+        <!-- diploma -->
+        <g transform="translate(120 112) rotate(-8)">
+          <rect x="0" y="0" width="84" height="22" rx="11" fill="#F9F2E2" stroke="#C99738" stroke-width="1.5"/>
+          <ellipse cx="4" cy="11" rx="5" ry="11" fill="#e9dcb8" stroke="#C99738" stroke-width="1.2"/>
+          <rect x="34" y="-2" width="9" height="26" rx="2" fill="url(#goldB)"/>
+        </g>
+        <!-- base del birrete -->
+        <path d="M52 76L108 98L158 80V112C158 130 52 132 52 112Z" fill="#2E363D"/>
+        <path d="M52 76L108 98V132C70 132 52 124 52 112Z" fill="#252C32"/>
+        <path d="M52 108C60 124 150 128 158 108" fill="none" stroke="#E8BD5B" stroke-width="7"/>
+        <!-- tabla -->
+        <path d="M18 58L102 26L196 62L110 98Z" fill="#252C32" stroke="#C99738" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M18 58L110 98L196 62L196 68L110 106L18 64Z" fill="#1c2227"/>
+        <path d="M60 52L102 36L150 54" fill="none" stroke="rgba(251,226,138,.35)" stroke-width="1.4"/>
+        <!-- cordón y borla -->
+        <circle cx="104" cy="62" r="4.5" fill="url(#goldB)"/>
+        <path d="M104 62L40 70C30 72 30 78 30 84" fill="none" stroke="#E8BD5B" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="tassel">
+          <rect x="27" y="82" width="6" height="8" rx="2" fill="url(#goldB)"/>
+          <path d="M23 90H37L40 126H20Z" fill="url(#goldB)"/>
+          <path d="M25 96V124M30 94V126M35 96V124" stroke="#9a6f1c" stroke-width=".8" fill="none"/>
+        </g>
+      </svg>
+    </div>
+    <span class="star" style="left:62%;top:60%;--d:.2s"><svg viewBox="0 0 24 24"><use href="#spark"/></svg></span>
+    <span class="star" style="left:78%;top:52%;--d:1.1s"><svg viewBox="0 0 24 24"><use href="#spark"/></svg></span>
+    <span class="star" style="left:88%;top:64%;--d:1.8s"><svg viewBox="0 0 24 24"><use href="#spark"/></svg></span>
+    <span class="star" style="left:48%;top:86%;--d:.7s"><svg viewBox="0 0 24 24"><use href="#spark"/></svg></span>
+  </section>
+
+  <!-- ================= 2 · LISTA (1/2) ================= -->
+  <section class="scene sl" id="s2" data-dur="8">
+    <div class="lhead">
+      <svg class="orn o1" viewBox="0 0 240 24" style="--d:.9s" aria-hidden="true"><use href="#orn"/></svg>
+      <h2 class="ltitle spread" style="--d:1.2s">Costura y Acabados</h2>
+      <svg class="orn o2" viewBox="0 0 240 24" style="--d:1.8s" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="lsub rise" style="--d:2s"><span class="gold-deep">Lista de graduados</span></p>
+      <svg class="orn o3" viewBox="0 0 240 24" style="--d:2.4s" aria-hidden="true"><use href="#orn"/></svg>
+    </div>
+    <ul class="lista" id="lst1"></ul>
+  </section>
+
+  <!-- ================= 3 · LISTA (2/2) ================= -->
+  <section class="scene sl" id="s3" data-dur="8">
+    <div class="lhead">
+      <svg class="orn o1" viewBox="0 0 240 24" style="--d:.9s" aria-hidden="true"><use href="#orn"/></svg>
+      <h2 class="ltitle spread" style="--d:1.2s">Costura y Acabados</h2>
+      <svg class="orn o2" viewBox="0 0 240 24" style="--d:1.8s" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="lsub rise" style="--d:2s"><span class="gold-deep">Lista de graduados</span></p>
+      <svg class="orn o3" viewBox="0 0 240 24" style="--d:2.4s" aria-hidden="true"><use href="#orn"/></svg>
+    </div>
+    <ul class="lista" id="lst2"></ul>
+  </section>
+
+  <!-- ================= 4 · LUGAR Y FECHA ================= -->
+  <section class="scene" id="s4" data-dur="0">
+    <svg class="facets" id="facets" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <svg class="art" viewBox="0 0 360 640" aria-hidden="true">
+      <g fill="none" stroke="url(#goldD)">
+        <path class="draw" pathLength="1" d="M198 0C172 112 92 196 14 308C58 392 70 458 22 520" stroke-width="9" style="--d:.2s"/>
+        <path class="draw" pathLength="1" d="M168 0C148 102 78 178 6 270" stroke-width="1.8" style="--d:.5s"/>
+        <path class="draw" pathLength="1" d="M0 86C62 80 112 44 150 0" stroke-width="5" style="--d:.4s"/>
+        <path class="draw" pathLength="1" d="M0 64C50 64 92 34 122 0" stroke-width="1.6" style="--d:.7s"/>
+        <path class="draw" pathLength="1" d="M360 574C318 584 284 606 260 640" stroke-width="5" style="--d:.6s"/>
+        <path class="draw" pathLength="1" d="M360 552C308 566 270 596 242 640" stroke-width="1.6" style="--d:.9s"/>
+      </g>
+      <g id="lau3"></g>
+    </svg>
+
+    <div class="stack">
+      <svg class="cal zoom" style="--d:1.2s" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="6" y="10" width="52" height="48" rx="7" fill="none" stroke="#E8BD5B" stroke-width="3.4"/>
+        <path d="M6 17a7 7 0 017-7h38a7 7 0 017 7v8H6z" fill="#E8BD5B"/>
+        <rect x="17" y="4" width="5" height="13" rx="2.5" fill="#FBE28A"/><rect x="42" y="4" width="5" height="13" rx="2.5" fill="#FBE28A"/>
+        <g fill="#E8BD5B">
+          <rect x="14" y="32" width="6" height="5" rx="1"/><rect x="24" y="32" width="6" height="5" rx="1"/><rect x="34" y="32" width="6" height="5" rx="1"/><rect x="44" y="32" width="6" height="5" rx="1"/>
+          <rect x="14" y="41" width="6" height="5" rx="1"/><rect x="24" y="41" width="6" height="5" rx="1"/><rect x="34" y="41" width="6" height="5" rx="1"/><rect x="44" y="41" width="6" height="5" rx="1"/>
+          <rect x="14" y="50" width="6" height="4" rx="1"/><rect x="24" y="50" width="6" height="4" rx="1"/><rect x="34" y="50" width="6" height="4" rx="1"/>
+        </g>
+      </svg>
+
+      <div class="blk" style="gap:.4cqh">
+        <p class="d-vie spread" style="--d:1.8s">Viernes</p>
+        <p class="d-num drop" style="--d:2.2s"><span class="gold-text">18</span></p>
+        <p class="d-mes rise" style="--d:3s">de diciembre<br>de 2026</p>
+      </div>
+
+      <svg class="orn div" viewBox="0 0 240 24" style="--d:3.5s" aria-hidden="true"><use href="#orn"/></svg>
+
+      <div class="row rise" style="--d:3.8s">
+        <svg class="clock" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="27" fill="none" stroke="#E8BD5B" stroke-width="4.5"/>
+          <g stroke="#E8BD5B" stroke-width="4" stroke-linecap="round">
+            <line class="hh" x1="32" y1="32" x2="32" y2="17"/>
+            <line class="hm" x1="32" y1="32" x2="44" y2="32"/>
+          </g>
+          <circle cx="32" cy="32" r="3" fill="#FBE28A"/>
+        </svg>
+        <div class="tx"><p class="t-hora"><span class="gold-text">10:00</span></p><p class="t-horas">Horas</p></div>
+      </div>
+
+      <svg class="orn div" viewBox="0 0 240 24" style="--d:4.2s" aria-hidden="true"><use href="#orn"/></svg>
+
+      <div class="row rise" style="--d:4.5s">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E8BD5B" fill-rule="evenodd" d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+        <div class="tx"><p class="t-local">Local:</p><p class="t-sede" id="sede">Salón de Eventos<br>Fiesta</p></div>
+      </div>
+
+      <div class="rise" style="--d:5.2s">
+        <div class="count" id="count" aria-live="off">
+          <div class="cd"><b id="cD">00</b><span>días</span></div>
+          <div class="cd"><b id="cH">00</b><span>horas</span></div>
+          <div class="cd"><b id="cM">00</b><span>min</span></div>
+          <div class="cd"><b id="cS">00</b><span>seg</span></div>
+        </div>
+        <p class="cd-msg" id="cdMsg">¡Hoy es el gran día!</p>
+      </div>
+
+      <div class="acts rise" style="--d:5.7s">
+        <a class="btn gold" id="btnMap" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          Cómo llegar
+        </a>
+        <button class="btn line" id="btnShare" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 00-2.2 1l-6.6-3.3a3 3 0 000-1.4L15.8 9A3 3 0 1015 7a3 3 0 00.1.7L8.6 11A3 3 0 106 16a3 3 0 002.6-1.5l6.5 3.3A3 3 0 1018 16z"/></svg>
+          Compartir
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <canvas id="fx"></canvas>
+  <div class="wipe" id="wipe"><i></i></div>
+
+  <!-- ===== Controles ===== -->
+  <div class="tools">
+    <button class="nbtn" id="btnPause" aria-label="Pausar o reanudar">
+      <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button class="nbtn" id="btnSound" aria-label="Activar o silenciar sonido">
+      <svg class="i-on" viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zM15.5 8.5a5 5 0 010 7l-1.4-1.4a3 3 0 000-4.2zM18 6a8.5 8.5 0 010 12l-1.4-1.4a6.5 6.5 0 000-9.2z"/></svg>
+      <svg class="i-off" viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zM16 9.4l1.4-1.4 2.1 2.1 2.1-2.1L23 9.4 20.9 11.5 23 13.6l-1.4 1.4-2.1-2.1L17.4 15 16 13.6l2.1-2.1z"/></svg>
+    </button>
+  </div>
+
+  <nav class="nav" aria-label="Navegación de la invitación">
+    <button class="nbtn" id="btnPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15.4 5.4L14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <button class="nbtn" id="btnNext" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M8.6 5.4L10 4l8 8-8 8-1.4-1.4L15.2 12z"/></svg></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- ===== Pantalla de apertura ===== -->
+  <div class="intro" id="intro">
+    <div class="door l"></div><div class="door r"></div>
+    <div class="intro-c">
+      <p class="intro-t"><span class="gold-text">Estás invitado</span></p>
+      <button class="seal" id="seal" aria-label="Abrir invitación">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <g class="rays">
+            <path d="M50 3l4 5 6-3 3 6 7-1 1 7 7 1-1 7 6 3-3 6 5 4-4 6 4 6-5 4 3 6-6 3 1 7-7 1-1 7-7-1-3 6-6-3-4 5-4-5-6 3-3-6-7 1-1-7-7-1 1-7-6-3 3-6-5-4 4-6-4-6 5-4-3-6 6-3-1-7 7-1 1-7 7 1 3-6 6 3z" fill="url(#sealG)"/>
+          </g>
+          <circle cx="50" cy="50" r="33" fill="none" stroke="#9a6f1c" stroke-width="1.4"/>
+          <circle cx="50" cy="50" r="29.5" fill="none" stroke="#FBE28A" stroke-width=".8" opacity=".8"/>
+          <g transform="translate(50 41)" fill="#7a5412">
+            <path d="M-15 0L0-7 15 0 0 7z"/><path d="M-9 3.5V9C-9 13 9 13 9 9V3.5L0 7z"/><rect x="13.2" y="1" width="1.6" height="9"/>
+          </g>
+          <text x="50" y="66" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" font-size="12" fill="#7a5412" letter-spacing="1.5">2026</text>
+        </svg>
+      </button>
+      <p class="intro-h">TOCA EL SELLO PARA ABRIR</p>
+    </div>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN  ·  edita aquí lo que necesites
+   ============================================================ */
+const CFG = {
+  // Nombre que aparece en la portada. También se puede personalizar por enlace:
+  //   index.html?egresada=PEREZ RAVELO YAMILY CANDY
+  //   index.html?egresado=MELENDEZ CAJAHUARINGA JOSE LUIS
+  egresada: 'AQUINO MACHA DANITZA SONIA',
+  etiqueta: 'Egresada:',
+
+  // Fecha y hora del evento (hora de Perú, UTC-5)
+  fecha: '2026-12-18T10:00:00-05:00',
+
+  // Lugar
+  lugar: 'Salón de Eventos Fiesta',
+  mapa:  'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Salón de Eventos Fiesta Chupaca')
+};
+
+const GRADUADOS = [
+  'AQUINO MACHA DANITZA SONIA','AQUINO CASAS HEYDI CRISTINA','BEJAR MATAMOROS BLANCA FLOR',
+  'BRAVO SULLCA MEDALINA LISETH','CCENTE TAIPE YELINA','DE LA ROSA HUAYRA ALEXANDRA VANESSA',
+  'GARCIA YAURI BRIGIDA','GUERRA QUIÑONES LUPITA LIBERTAD','INGA TOCAS ANAIS THALIA',
+  'LLOCCLLA SIHUI NANCY ELIZABETH','MANTURANO REYES LIZBETH FLORICELA','MARCALAYA AQUINO FREYDA YOSI',
+  'MARTINEZ VENTURA ANA','MELENDEZ CAJAHUARINGA JOSE LUIS','MORALES QUISPE YOSELIN ROSARIO',
+  'PEREZ RAVELO YAMILY CANDY','PIÑAS CANO NAHOMI','RIVERA POMAHUALI JHADIRA',
+  'SOCUALAYA CANGALAYA EDDY MARIELA','TACUNAN ARAUCO ELIANE INGRIT','TAIPE DE LA CRUZ MAYLI',
+  'VARGAS DE LA CRUZ ALBERTA','VILLANUEVA REYNA YANELI MARITZA'
+];
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const stage = $('#stage');
+
+const qs = new URLSearchParams(location.search);
+$('#btnMap').href = CFG.mapa;
+
+/* ============================================================
+   MARCO DORADO en cada escena
+   ============================================================ */
+const FRAME = `
+<svg class="frame" viewBox="0 0 360 640" aria-hidden="true">
+  <rect class="draw" pathLength="1" x="9" y="9" width="342" height="622" fill="none" stroke="url(#goldD)" stroke-width="1.7" style="--d:.2s"/>
+  <rect class="draw" pathLength="1" x="14" y="14" width="332" height="612" fill="none" stroke="#E8BD5B" stroke-width=".6" style="--d:.6s"/>
+  <g class="cn">
+    <use href="#corner" transform="translate(9 9)"/>
+    <use href="#corner" transform="translate(351 9) scale(-1 1)"/>
+    <use href="#corner" transform="translate(9 631) scale(1 -1)"/>
+    <use href="#corner" transform="translate(351 631) scale(-1 -1)"/>
+  </g>
+</svg>`;
+$$('.scene').forEach(s => s.insertAdjacentHTML('afterbegin', FRAME));
+
+/* ============================================================
+   LAURELES generados
+   ============================================================ */
+function laurel(g, p0, c, p1, n, size, d0){
+  const NS='http://www.w3.org/2000/svg';
+  const stem=document.createElementNS(NS,'path');
+  stem.setAttribute('d',`M${p0}Q${c} ${p1}`);
+  stem.setAttribute('fill','none'); stem.setAttribute('stroke','url(#goldD)'); stem.setAttribute('stroke-width','1.4');
+  stem.setAttribute('pathLength','1'); stem.setAttribute('class','draw'); stem.style.setProperty('--d',d0+'s');
+  g.appendChild(stem);
+  for(let i=1;i<=n;i++){
+    const t=i/n, u=1-t;
+    const x=u*u*p0[0]+2*u*t*c[0]+t*t*p1[0], y=u*u*p0[1]+2*u*t*c[1]+t*t*p1[1];
+    const dx=2*u*(c[0]-p0[0])+2*t*(p1[0]-c[0]), dy=2*u*(c[1]-p0[1])+2*t*(p1[1]-c[1]);
+    const a=Math.atan2(dy,dx)*180/Math.PI+90, sc=size*(1.05-.5*t);
+    [-1,1].forEach((side,k)=>{
+      const w=document.createElementNS(NS,'g'); w.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a+side*42).toFixed(1)}) scale(${sc.toFixed(2)})`);
+      const u2=document.createElementNS(NS,'use'); u2.setAttribute('href','#leaf'); u2.setAttribute('class','lf');
+      u2.style.setProperty('--d',(d0+.5+i*.11+k*.05).toFixed(2)+'s');
+      w.appendChild(u2); g.appendChild(w);
+    });
+  }
+  // hoja terminal
+  const w=document.createElementNS(NS,'g'); const ang=Math.atan2(p1[1]-c[1],p1[0]-c[0])*180/Math.PI+90;
+  w.setAttribute('transform',`translate(${p1[0]} ${p1[1]}) rotate(${ang.toFixed(1)}) scale(${(size*.6).toFixed(2)})`);
+  const u3=document.createElementNS(NS,'use'); u3.setAttribute('href','#leaf'); u3.setAttribute('class','lf'); u3.style.setProperty('--d',(d0+1.9)+'s');
+  w.appendChild(u3); g.appendChild(w);
+}
+laurel($('#lau1'),[120,-6],[132,56],[82,120],9,.82,1.2);
+laurel($('#lau2'),[338,-6],[352,50],[304,112],9,.82,1.5);
+laurel($('#lau3'),[8,596],[26,556],[104,540],10,.82,2.4);
+
+/* ============================================================
+   FACETAS geométricas del fondo oscuro
+   ============================================================ */
+(function facets(){
+  const svg=$('#facets'), cols=5, rows=9, w=360/(cols-1), h=640/(rows-1);
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const pts=[];
+  for(let r=0;r<rows;r++){pts[r]=[];for(let c=0;c<cols;c++){
+    const edge=(r===0||c===0||r===rows-1||c===cols-1);
+    pts[r][c]=[c*w+(edge?0:(rnd()-.5)*w*.7), r*h+(edge?0:(rnd()-.5)*h*.7)];
+    if(c===0)pts[r][c][0]=0; if(c===cols-1)pts[r][c][0]=360; if(r===0)pts[r][c][1]=0; if(r===rows-1)pts[r][c][1]=640;
+  }}
+  let out='';
+  const tri=(a,b,c)=>{const o=(.02+rnd()*.14).toFixed(3); const l=rnd()>.5?'46,54,61':'12,16,20';
+    out+=`<polygon points="${a} ${b} ${c}" fill="rgba(${l},${o})" stroke="rgba(232,189,91,.035)" stroke-width=".5"/>`;};
+  for(let r=0;r<rows-1;r++)for(let c=0;c<cols-1;c++){
+    const a=pts[r][c],b=pts[r][c+1],d=pts[r+1][c],e=pts[r+1][c+1];
+    if(rnd()>.5){tri(a,b,d);tri(b,e,d);}else{tri(a,b,e);tri(a,e,d);}
+  }
+  svg.innerHTML=out;
+})();
+
+/* ============================================================
+   LISTA DE GRADUADOS
+   ============================================================ */
+function buildList(sel, from, to){
+  const ul=$(sel);
+  GRADUADOS.slice(from,to).forEach((n,i)=>{
+    const li=document.createElement('li');
+    if(n===CFG.egresada) li.classList.add('me');
+    if(n.length>30) li.classList.add('long');
+    li.style.setProperty('--d',(2.9+i*.24).toFixed(2)+'s');
+    li.innerHTML=`<b>${from+i+1}.</b><span>${n}</span>`;
+    ul.appendChild(li);
+  });
+}
+buildList('#lst1',0,11);
+buildList('#lst2',11,23);
+
+/* ============================================================
+   LUGAR + CUENTA REGRESIVA + BOTONES
+   ============================================================ */
+$('#sede').innerHTML = CFG.lugar.replace(/^(\S+ \S+ \S+)\s+/, '$1<br>');
+const target=new Date(CFG.fecha).getTime();
+function countdown(){
+  const d=target-Date.now();
+  if(d<=0){ $('#count').style.display='none'; $('#cdMsg').style.display='block'; return; }
+  const p=n=>String(n).padStart(2,'0');
+  $('#cD').textContent=p(Math.floor(d/864e5));
+  $('#cH').textContent=p(Math.floor(d%864e5/36e5));
+  $('#cM').textContent=p(Math.floor(d%36e5/6e4));
+  $('#cS').textContent=p(Math.floor(d%6e4/1e3));
+}
+countdown(); setInterval(countdown,1000);
+
+const toast=$('#toast'); let toastT;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('on'),2200);}
+$('#btnShare').addEventListener('click',async()=>{
+  const data={title:'Invitación de Graduación 2026',text:'Te invitamos a la graduación · CETPRO “Chupaca” · Viernes 18 de diciembre de 2026, 10:00 h',url:location.href};
+  try{
+    if(navigator.share){await navigator.share(data);}
+    else{await navigator.clipboard.writeText(location.href);say('Enlace copiado');}
+  }catch(e){ if(e&&e.name!=='AbortError') say('No se pudo compartir'); }
+});
+
+/* ============================================================
+   SONIDO (campanillas sintetizadas, sin archivos externos)
+   ============================================================ */
+let AC=null, muted=false;
+function ac(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}} if(AC&&AC.state==='suspended')AC.resume(); return AC; }
+function note(f,t,d,v=.06,type='sine'){
+  const a=ac(); if(!a)return;
+  const o=a.createOscillator(), g=a.createGain(), n=a.currentTime+t;
+  o.type=type; o.frequency.value=f;
+  g.gain.setValueAtTime(0,n); g.gain.linearRampToValueAtTime(v,n+.015); g.gain.exponentialRampToValueAtTime(.0001,n+d);
+  o.connect(g); g.connect(a.destination); o.start(n); o.stop(n+d+.05);
+}
+const SND={
+  open:()=>[523,659,784,1047,1319].forEach((f,i)=>{note(f,i*.13,1.6);note(f*2,i*.13,.9,.02,'triangle');}),
+  page:()=>[784,988,1319].forEach((f,i)=>{note(f,i*.08,.9,.045);note(f*2,i*.08,.5,.012,'triangle');}),
+  fin :()=>[523,659,784,1047,1319,1568,2093].forEach((f,i)=>{note(f,i*.11,2,.06);note(f*2,i*.11,1,.018,'triangle');})
+};
+const snd=k=>{ if(!muted) SND[k](); };
+$('#btnSound').addEventListener('click',()=>{ muted=!muted; stage.classList.toggle('muted',muted); if(!muted)SND.page(); });
+
+/* ============================================================
+   PARTÍCULAS: polvo de oro, confeti y fuegos artificiales
+   ============================================================ */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('#fx'), cx=cv.getContext('2d'); let W=0,H=0,frame=0; const P=[];
+const COL=['#C99738','#E8BD5B','#FBE28A','#F9F2E2','#938466','#252C32'];
+const GOLD=['#C99738','#E8BD5B','#FBE28A'];
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+new ResizeObserver(resize).observe(stage); resize();
+
+function dust(){P.push({k:'d',x:Math.random()*W,y:H+8,vx:(Math.random()-.5)*.3,vy:-(.3+Math.random()*.9),r:.8+Math.random()*2.3,c:pick(GOLD),l:0,m:360+Math.random()*320,ph:Math.random()*6});}
+function confetti(n,x,y,pw){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=(pw||9)*(.3+Math.random());
+  P.push({k:'c',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,w:5+Math.random()*6,h:3+Math.random()*5,rot:Math.random()*6,vr:(Math.random()-.5)*.4,c:pick(COL.slice(0,5)),l:0,m:220+Math.random()*140});}}
+function rain(n){for(let i=0;i<n;i++)P.push({k:'c',x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*1.6,vy:1+Math.random()*2.4,w:5+Math.random()*6,h:3+Math.random()*5,rot:Math.random()*6,vr:(Math.random()-.5)*.3,c:pick(COL.slice(0,5)),l:0,m:420+Math.random()*160,g:.02});}
+function firework(x,y){const c=pick(['#FBE28A','#E8BD5B','#C99738','#F9F2E2']);for(let i=0;i<52;i++){const a=i/52*Math.PI*2+Math.random()*.1,s=1.4+Math.random()*3.1;
+  P.push({k:'f',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c,l:0,m:75+Math.random()*35});}}
+
+function tick(){
+  requestAnimationFrame(tick);
+  frame++; cx.clearRect(0,0,W,H);
+  if(frame%7===0) dust();
+  if(cur===4 && started && frame%120===0) firework(W*(.15+Math.random()*.7),H*(.1+Math.random()*.35));
+  for(let i=P.length-1;i>=0;i--){
+    const p=P[i]; p.l++;
+    if(p.l>p.m){P.splice(i,1);continue;}
+    if(p.k==='d'){
+      p.x+=p.vx+Math.sin(p.l*.03+p.ph)*.25; p.y+=p.vy;
+      const a=Math.sin(Math.PI*p.l/p.m)*.85, r=p.r*(.7+.3*Math.sin(p.l*.12+p.ph));
+      cx.globalAlpha=a*.28; cx.fillStyle=p.c; cx.beginPath(); cx.arc(p.x,p.y,r*3,0,6.283); cx.fill();
+      cx.globalAlpha=a; cx.beginPath(); cx.arc(p.x,p.y,r,0,6.283); cx.fill();
+    }else if(p.k==='c'){
+      p.vy+=(p.g||.13); p.vx*=.985; if(p.vy>4.2)p.vy*=.96; p.x+=p.vx+Math.sin(p.l*.08)*.4; p.y+=p.vy; p.rot+=p.vr;
+      if(p.y>H+30){P.splice(i,1);continue;}
+      cx.globalAlpha=p.l>p.m-40?(p.m-p.l)/40:1; cx.fillStyle=p.c;
+      cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.scale(1,Math.cos(p.rot*3)); cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore();
+    }else{
+      p.vy+=.045; p.vx*=.986; p.vy*=.986; p.x+=p.vx; p.y+=p.vy;
+      const a=1-p.l/p.m; cx.fillStyle=p.c;
+      cx.globalAlpha=a*.35; cx.beginPath(); cx.arc(p.x-p.vx*2,p.y-p.vy*2,1.6,0,6.283); cx.fill();
+      cx.globalAlpha=a; cx.beginPath(); cx.arc(p.x,p.y,2,0,6.283); cx.fill();
+    }
+  }
+  cx.globalAlpha=1;
+}
+
+/* ============================================================
+   NAVEGACIÓN ENTRE ESCENAS
+   ============================================================ */
+const scenes=$$('.scene'), N=scenes.length, wipe=$('#wipe'), dotsEl=$('#dots');
+let cur=-1, busy=false, started=false;
+
+scenes.forEach((s,i)=>{
+  const b=document.createElement('button'); b.className='dot'; b.setAttribute('aria-label','Ir a la pantalla '+(i+1));
+  b.innerHTML='<i></i>'; b.addEventListener('click',()=>go(i)); dotsEl.appendChild(b);
+});
+const dots=$$('.dot');
+
+function paintDots(){
+  dots.forEach((d,k)=>{
+    d.classList.remove('active','done','hold');
+    if(k<cur) d.classList.add('done');
+    if(k===cur){
+      const dur=+scenes[k].dataset.dur;
+      d.style.setProperty('--dur',(dur||1)+'s');
+      void d.offsetWidth;
+      d.classList.add('active'); if(!dur) d.classList.add('hold');
+    }
+  });
+}
+function show(i){
+  scenes.forEach((s,k)=>s.classList.toggle('active',k===i));
+  cur=i; paintDots();
+  if(reduce) return;
+  if(i===0) snd('open');
+  if(i===1){ snd('page'); setTimeout(()=>confetti(120,W*.78,H*.78,11),4300); setTimeout(()=>rain(60),1800); }
+  if(i===2||i===3) snd('page');
+  if(i===4){ snd('fin'); rain(110); setTimeout(()=>{confetti(90,W*.2,H*.9,12);confetti(90,W*.8,H*.9,12);},900); }
+}
+function go(i){
+  if(!started||busy||i===cur||i<0||i>=N) return;
+  busy=true; wipe.classList.remove('on'); void wipe.offsetWidth; wipe.classList.add('on');
+  setTimeout(()=>show(i),660);
+  setTimeout(()=>{wipe.classList.remove('on');busy=false;},1380);
+}
+const next=()=>go(cur+1), prev=()=>go(cur-1);
+
+// El avance automático lo dispara el final de la barra de progreso del punto activo
+dotsEl.addEventListener('animationend',e=>{ if(e.animationName==='grow' && e.target.parentElement.classList.contains('active')) next(); });
+
+$('#btnNext').addEventListener('click',next);
+$('#btnPrev').addEventListener('click',prev);
+$('#btnPause').addEventListener('click',()=>stage.classList.toggle('paused'));
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown') next();
+  else if(e.key==='ArrowLeft'||e.key==='PageUp') prev();
+  else if(e.key===' '&&started&&e.target===document.body){e.preventDefault();stage.classList.toggle('paused');}
+});
+let sx=null,sy=null;
+stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  if(sx===null)return; const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();}
+},{passive:true});
+
+/* ============================================================
+   APERTURA: el sello rompe y las puertas se abren
+   ============================================================ */
+const intro=$('#intro');
+$('#seal').addEventListener('click',()=>{
+  if(started) return;
+  started=true; ac();
+  intro.classList.add('open');
+  stage.classList.add('started');
+  setTimeout(()=>show(0),500);
+  setTimeout(()=>intro.classList.add('gone'),2700);
+  if(!reduce) for(let i=0;i<4;i++) setTimeout(()=>firework(W*(.2+Math.random()*.6),H*(.25+Math.random()*.3)),200+i*260);
+},{once:true});
+
+if(!reduce) tick();
+</script>
+</body>
+</html>
